@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { api } from '../services/api';
+import api from '../services/api';
 
 export default function LiveFeed() {
   const { data: feeds, isLoading, error } = useQuery({
@@ -34,12 +34,12 @@ export default function LiveFeed() {
             Latest Updates
           </div>
           <div className="flex items-center gap-4">
-            {data && data.length > 0 ? (
+            {feeds && feeds.length > 0 ? (
               <div className="overflow-x-auto whitespace-nowrap">
-                {data.map((feed, index) => (
+                {feeds.map((feed, index) => (
                   <span key={index} className="inline-block whitespace-no-wrap text-sm text-slate-600 px-2 py-1 bg-slate-50 rounded">
                     {feed.title}
-                  </div>
+                  </span>
                 ))}
               </div>
             ) : (

@@ -52,7 +52,7 @@ public class AuthService {
     }
 
     public User loginWithGoogle(String googleId) {
-        return userRepository.findByProviderAndId("google", googleId)
+        return userRepository.findByProviderAndEmail("google", googleId)
                 .orElseGet(() -> {
                     User user = new User();
                     user.setEmail(googleId);

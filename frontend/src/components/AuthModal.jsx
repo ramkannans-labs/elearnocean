@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Mail, Lock, Smartphone, Eye, EyeOff } from 'lucide-react';
-import { api } from '../services/api';
+import api from '../services/api';
 
 const AuthModal = ({ isOpen, onClose, initialMode = 'login' }) => {
   if (!isOpen) return null;

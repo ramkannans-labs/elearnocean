@@ -19,7 +19,7 @@ public class VectorDocumentService {
     }
 
     public List<VectorDocument> findSimilarVectors(java.util.List<Float> embedding) {
-        return vectorDocumentRepository.findByEmbeddingSimilarTo(embedding);
+        return vectorDocumentRepository.findSimilarEmbeddings(embedding);
     }
 
     public VectorDocument getById(UUID id) {
