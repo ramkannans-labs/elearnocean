@@ -46,8 +46,20 @@ public class User {
     @Column(nullable = false)
     private Role role = Role.STUDENT;
 
+    @Column(name = "last_login")
+    private LocalDateTime lastLogin;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
+
+    // Explicit setters for boolean fields to avoid Lombok is/set naming ambiguity
+    public void setIsVerified(boolean isVerified) {
+        this.isVerified = isVerified;
+    }
+
+    public void setLastLogin(LocalDateTime lastLogin) {
+        this.lastLogin = lastLogin;
+    }
 
     public enum Role {
         STUDENT, INSTRUCTOR, ADMIN

@@ -50,4 +50,13 @@ public class Syllabus {
 
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    // Explicit setters for boolean fields to avoid Lombok is/set naming ambiguity
+    public void setIsApproved(boolean isApproved) {
+        this.isApproved = isApproved;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
 }

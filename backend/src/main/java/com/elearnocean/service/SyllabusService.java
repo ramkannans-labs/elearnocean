@@ -27,14 +27,14 @@ public class SyllabusService {
         if (syllabus.getFilePath() == null || !syllabus.getFilePath().toLowerCase().endsWith(".pdf")) {
             throw new RuntimeException("Only PDF files are allowed for syllabus/documents.");
         }
-        syllabus.setApproved(false); // Requires admin approval
+        syllabus.setIsApproved(false); // Requires admin approval
         return syllabusRepository.save(syllabus);
     }
 
     public Syllabus approveSyllabus(UUID id) {
         Syllabus syllabus = syllabusRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Syllabus not found"));
-        syllabus.setApproved(true);
+        syllabus.setIsApproved(true);
         return syllabusRepository.save(syllabus);
     }
 

@@ -144,7 +144,7 @@ function App() {
                   Sign up
                 </button>
               </div>
-            </div>
+            </nav>
 
             {/* Mobile Menu Button */}
             <div className="md:hidden flex items-center gap-4">
