@@ -1,4 +1,5 @@
 import { BookOpen, BrainCircuit, GraduationCap, Layout } from 'lucide-react'
+import CourseList from './components/CourseList'
 
 function App() {
   return (
@@ -83,6 +84,8 @@ function App() {
             </div>
           </div>
         </section>
+        {/* Course List — fetches from Java backend */}
+        <CourseList />
       </main>
 
       {/* Footer */}
