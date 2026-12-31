@@ -60,8 +60,9 @@ export const schoolService = {
 
 export const gateQuestionService = {
   getAll: () => api.get('/gate'),
+  getApproved: () => api.get('/gate'),
   getBySubject: (subject) => api.get(`/gate/subject/${subject}`),
-  getPending: () => api.get('/gate/admin/pending'),
+  getPending: () => api.get('/gate/pending'),
   approve: (id) => api.put(`/gate/admin/approve/${id}`),
   submit: (payload) => api.post('/gate', payload),
   delete: (id) => api.delete(`/gate/${id}`),
