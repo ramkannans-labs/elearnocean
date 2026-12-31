@@ -127,27 +127,18 @@ const allSections = [...topLevelSections, ...educationSections, ...placementsSec
 const sectionById = Object.fromEntries(allSections.map((s) => [s.id, s]));
 
 // ---------------------------------------------------------------------------
-// Dropdown tab (Education / Placements) — manages its own open state + click-outside
+// Dropdown tab (Education / Placements) — mouseover hover open & close
 // ---------------------------------------------------------------------------
 function DropdownTab({ label, items, icon: Icon, activeId, onSelect }) {
   const [open, setOpen] = useState(false);
   const activeItem = items.find((i) => i.id === activeId);
-  const dropdownRef = useRef(null);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const onDocClick = (event) => {
-      // Only close when clicking outside the whole dropdown toggle + menu.
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', onDocClick);
-    return () => document.removeEventListener('mousedown', onDocClick);
-  }, [open]);
 
   return (
-    <div ref={dropdownRef} className="relative">
+    <div
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -166,7 +157,7 @@ function DropdownTab({ label, items, icon: Icon, activeId, onSelect }) {
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full mt-2 z-50 w-60 rounded-xl border border-deep-100 bg-white py-2 shadow-xl">
+        <div className="absolute left-0 top-full mt-1 z-50 w-60 rounded-xl border border-deep-100 bg-white py-2 shadow-xl">
           <p className="px-4 py-1.5 caption font-display tracking-wider text-deep-400 uppercase">{label}</p>
           {items.map((item) => {
             const active = item.id === activeId;
@@ -255,10 +246,7 @@ function AppInner() {
 
   return (
     <div className="min-h-screen flex flex-col font-body antialiased">
-      <LiveFeed />
-
-      <div className="lg:pr-64">
-        <header className="bg-deep-50/95 backdrop-blur border-b border-deep-100 sticky top-0 z-50">
+      <header className="bg-deep-50/95 backdrop-blur border-b border-deep-100 sticky top-0 z-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Row 1: logo + enlarged search + auth */}
             <div className="flex items-center gap-4 h-16">
@@ -375,6 +363,9 @@ function AppInner() {
             </div>
           </div>
         </header>
+
+        {/* Live Feed ticker — below nav tabs, above main content */}
+        <LiveFeed />
 
         {/* Mobile Menu Overlay */}
         {mobileMenuOpen && (
@@ -651,7 +642,6 @@ function AppInner() {
             <Route path="/admin" element={<AdminDashboard />} />
           </Routes>
         </main>
-      </div>
 
       {/* Footer */}
       <footer className="bg-deep-50 border-t border-deep-100 py-12">
