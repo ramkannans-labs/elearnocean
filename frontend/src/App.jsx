@@ -21,7 +21,7 @@ import {
 import LiveFeed from './components/LiveFeed';
 import AuthModal from './components/AuthModal';
 import CourseList from './components/CourseList';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import SyllabusBrowser from './components/SyllabusBrowser';
 import SyllabusUpload from './components/SyllabusUpload';
 import AdminDashboard from './components/AdminDashboard';
@@ -132,16 +132,22 @@ const sectionById = Object.fromEntries(allSections.map((s) => [s.id, s]));
 function DropdownTab({ label, items, icon: Icon, activeId, onSelect }) {
   const [open, setOpen] = useState(false);
   const activeItem = items.find((i) => i.id === activeId);
+  const dropdownRef = useRef(null);
 
   useEffect(() => {
     if (!open) return undefined;
-    const onDocClick = () => setOpen(false);
+    const onDocClick = (event) => {
+      // Only close when clicking outside the whole dropdown toggle + menu.
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
     document.addEventListener('mousedown', onDocClick);
     return () => document.removeEventListener('mousedown', onDocClick);
   }, [open]);
 
   return (
-    <div className="relative">
+    <div ref={dropdownRef} className="relative">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -203,14 +209,23 @@ function AppInner() {
   const [currentSection, setCurrentSection] = useState('hero');
   const [uploadType, setUploadType] = useState(null);
   const location = useLocation();
+  const navigate = useNavigate();
   const contentRef = useRef(null);
 
   const navigateTo = (section) => {
+    // Always make sure we are on the home route where pillar content lives
+    if (location.pathname !== '/') navigate('/');
     setCurrentSection(section);
-    setTimeout(() => {
-      contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 0);
   };
+
+  // Scroll the active pillar into view once the content (and route) are rendered.
+  useEffect(() => {
+    if (currentSection === 'hero') return;
+    const id = window.requestAnimationFrame(() => {
+      contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [currentSection, location.pathname]);
 
   useEffect(() => {
     setMobileMenuOpen(false);
