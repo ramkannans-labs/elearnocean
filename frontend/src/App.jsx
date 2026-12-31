@@ -135,7 +135,7 @@ function DropdownTab({ label, items, icon: Icon, activeId, onSelect }) {
 
   return (
     <div
-      className="relative"
+      className="relative pb-1"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
@@ -157,7 +157,7 @@ function DropdownTab({ label, items, icon: Icon, activeId, onSelect }) {
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full mt-1 z-50 w-60 rounded-xl border border-deep-100 bg-white py-2 shadow-xl">
+        <div className="absolute left-0 top-full z-50 w-60 rounded-xl border border-deep-100 bg-white py-2 shadow-xl">
           <p className="px-4 py-1.5 caption font-display tracking-wider text-deep-400 uppercase">{label}</p>
           {items.map((item) => {
             const active = item.id === activeId;
@@ -331,7 +331,7 @@ function AppInner() {
             </div>
 
             {/* Row 2: navigation */}
-            <nav className="hidden lg:flex items-center gap-1.5 pb-3 overflow-x-auto">
+            <nav className="hidden lg:flex items-center gap-1.5 pb-3">
               <NavButton id="ai-deeplearning" />
               <DropdownTab
                 label="Education"
