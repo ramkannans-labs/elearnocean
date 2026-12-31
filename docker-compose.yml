@@ -1,7 +1,7 @@
 services:
   db:
     image: pgvector/pgvector:pg16
-    container_name: elearn-db
+    container_name: elearnocean-db
     environment:
       POSTGRES_DB: elearnocean
       POSTGRES_USER: user
@@ -14,7 +14,7 @@ services:
 
   backend:
     build: ./backend
-    container_name: elearn-backend
+    container_name: elearnocean-backend
     ports:
       - "8080:8080"
     environment:
@@ -29,7 +29,7 @@ services:
 
   frontend:
     build: ./frontend
-    container_name: elearn-frontend
+    container_name: elearnocean-frontend
     ports:
       - "3000:80"
     depends_on:

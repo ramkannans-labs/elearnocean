@@ -7,19 +7,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Ocean-inspired palette with a distinctive teal/cyan accent
+        // Blue-inspired palette with a distinctive blue accent
         ocean: {
-          50: '#f0fdfa',
-          100: '#ccfbf1',
-          200: '#99f6e4',
-          300: '#5eead4',
-          400: '#2dd4bf',
-          500: '#14b8a6',  // Primary accent
-          600: '#0d9488',
-          700: '#0f766e',
-          800: '#115e59',
-          900: '#134e4a',
-          950: '#042f2e',
+          50: '#eff6ff',
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          300: '#93c5fd',
+          400: '#60a5fa',
+          500: '#3b82f6',  // Primary accent
+          600: '#2563eb',
+          700: '#1d4ed8',
+          800: '#1e40af',
+          900: '#1e3a8a',
+          950: '#172554',
         },
         // Deep navy for text/contrast
         deep: {
@@ -98,7 +98,7 @@ export default {
         'soft': '0 2px 8px -2px rgb(0 0 0 / 0.08), 0 4px 16px -4px rgb(0 0 0 / 0.04)',
         'card': '0 1px 3px -1px rgb(0 0 0 / 0.08), 0 4px 12px -4px rgb(0 0 0 / 0.06)',
         'elevated': '0 8px 32px -8px rgb(0 0 0 / 0.1), 0 16px 48px -16px rgb(0 0 0 / 0.06)',
-        'glow': '0 0 0 1px rgb(20 184 166 / 0.15), 0 8px 32px -8px rgb(20 184 166 / 0.15)',
+        'glow': '0 0 0 1px rgb(59 130 246 / 0.15), 0 8px 32px -8px rgb(59 130 246 / 0.15)',
         'glow-violet': '0 0 0 1px rgb(168 85 247 / 0.15), 0 8px 32px -8px rgb(168 85 247 / 0.15)',
       },
       animation: {
