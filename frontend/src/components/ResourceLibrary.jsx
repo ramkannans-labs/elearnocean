@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { FileText, Loader2, Search, Download, CloudUpload } from 'lucide-react';
+import api from '../services/api';
 
 export const DEPARTMENTS = ['CSE', 'ECE', 'Mechanical', 'Civil', 'AI & DS', 'EEE', 'IT', 'Biotech', 'Chemical', 'Other'];
 
@@ -46,12 +47,11 @@ export default function ResourceLibrary({ resourceService, title, subtitle, uplo
   const departments = [...new Set(items.map((r) => r.department).filter(Boolean))];
 
   const handleDownload = (item) => {
-    const url = item.filePath ? (item.filePath.startsWith('http') ? item.filePath : `${item.filePath}`) : null;
-    if (!url) return;
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = item.title ? `${item.title}.pdf` : 'download.pdf';
-    a.click();
+    if (!item.filePath) return;
+    const url = item.filePath.startsWith('http')
+      ? item.filePath
+      : `${api.defaults.baseURL.replace('/api', '')}${item.filePath}`;
+    window.open(url, '_blank');
   };
 
   return (
