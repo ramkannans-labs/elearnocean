@@ -143,27 +143,27 @@ export default function Profile() {
 
   if (!user) {
     return (
-      <section className="py-24 bg-slate-50 min-h-screen">
+      <section className="py-24 bg-deep-50 min-h-screen">
         <div className="max-w-md mx-auto text-center">
-          <UserIcon className="w-12 h-12 text-slate-400 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-slate-900 mb-2">Sign in required</h2>
-          <p className="text-slate-600">Log in to view and edit your profile.</p>
+          <UserIcon className="w-12 h-12 text-deep-400 mx-auto mb-4" />
+          <h2 className="text-2xl font-bold text-deep-900 mb-2">Sign in required</h2>
+          <p className="text-deep-600">Log in to view and edit your profile.</p>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="py-16 bg-slate-50 min-h-screen">
+    <section className="py-16 bg-deep-50 min-h-screen">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h2 className="text-3xl font-bold text-slate-900">Your Profile</h2>
-            <p className="text-slate-600 mt-1">Academic details and resume for placement matching.</p>
+            <h2 className="text-3xl font-bold text-deep-900">Your Profile</h2>
+            <p className="text-deep-600 mt-1">Academic details and resume for placement matching.</p>
           </div>
           <button
             onClick={logout}
-            className="flex items-center gap-2 text-slate-600 hover:text-red-600 text-sm font-medium px-3 py-2"
+            className="flex items-center gap-2 text-deep-600 hover:text-red-600 text-sm font-medium px-3 py-2"
           >
             <LogOut size={16} /> Log out
           </button>
@@ -178,77 +178,77 @@ export default function Profile() {
           </div>
         )}
 
-        <form onSubmit={handleSave} className="bg-white rounded-2xl border border-slate-100 shadow-sm p-8 space-y-6">
+        <form onSubmit={handleSave} className="bg-white rounded-2xl border border-deep-100 shadow-sm p-8 space-y-6">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+            <label className="block text-sm font-medium text-deep-700 mb-1">Email</label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-deep-400" />
               <input
                 type="email"
                 value={user.email}
                 disabled
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-100 border border-slate-200 rounded-lg text-slate-500"
+                className="w-full pl-10 pr-4 py-2.5 bg-deep-100 border border-deep-200 rounded-lg text-deep-500"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+              <label className="block text-sm font-medium text-deep-700 mb-1">Full Name</label>
               <div className="relative">
-                <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <UserIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-deep-400" />
                 <input
                   type="text"
                   value={form.fullName}
                   onChange={set('fullName')}
                   placeholder="e.g. Ram Kannan"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                  className="w-full pl-10 pr-4 py-2.5 bg-deep-50 border border-deep-200 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-transparent outline-none"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Headline</label>
+              <label className="block text-sm font-medium text-deep-700 mb-1">Headline</label>
               <input
                 type="text"
                 value={form.headline}
                 onChange={set('headline')}
                 placeholder="e.g. CSE Student | GATE 2027 Aspirant"
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                className="w-full px-4 py-2.5 bg-deep-50 border border-deep-200 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-transparent outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Bio</label>
+            <label className="block text-sm font-medium text-deep-700 mb-1">Bio</label>
             <textarea
               value={form.bio}
               onChange={set('bio')}
               rows={3}
               placeholder="A short introduction for recruiters and peers..."
-              className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+              className="w-full px-4 py-2.5 bg-deep-50 border border-deep-200 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-transparent outline-none"
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">College</label>
+              <label className="block text-sm font-medium text-deep-700 mb-1">College</label>
               <div className="relative">
-                <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-deep-400" />
                 <input
                   type="text"
                   value={form.collegeName}
                   onChange={set('collegeName')}
                   placeholder="e.g. Anna University"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                  className="w-full pl-10 pr-4 py-2.5 bg-deep-50 border border-deep-200 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-transparent outline-none"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Department</label>
+              <label className="block text-sm font-medium text-deep-700 mb-1">Department</label>
               <select
                 value={form.department}
                 onChange={set('department')}
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                className="w-full px-4 py-2.5 bg-deep-50 border border-deep-200 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-transparent outline-none"
               >
                 <option value="">Select Department</option>
                 {DEPARTMENTS.map((d) => (
@@ -260,9 +260,9 @@ export default function Profile() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Graduation Year</label>
+              <label className="block text-sm font-medium text-deep-700 mb-1">Graduation Year</label>
               <div className="relative">
-                <GraduationCap className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <GraduationCap className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-deep-400" />
                 <input
                   type="number"
                   min="1990"
@@ -270,20 +270,20 @@ export default function Profile() {
                   value={form.graduationYear}
                   onChange={set('graduationYear')}
                   placeholder="e.g. 2027"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                  className="w-full pl-10 pr-4 py-2.5 bg-deep-50 border border-deep-200 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-transparent outline-none"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Phone</label>
+              <label className="block text-sm font-medium text-deep-700 mb-1">Phone</label>
               <div className="relative">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-deep-400" />
                 <input
                   type="tel"
                   value={form.phoneNumber}
                   onChange={set('phoneNumber')}
                   placeholder="e.g. +91 9876543210"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                  className="w-full pl-10 pr-4 py-2.5 bg-deep-50 border border-deep-200 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-transparent outline-none"
                 />
               </div>
             </div>
@@ -291,28 +291,28 @@ export default function Profile() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">LinkedIn URL</label>
+              <label className="block text-sm font-medium text-deep-700 mb-1">LinkedIn URL</label>
               <div className="relative">
-                <Linkedin className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <Linkedin className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-deep-400" />
                 <input
                   type="url"
                   value={form.linkedinUrl}
                   onChange={set('linkedinUrl')}
                   placeholder="https://linkedin.com/in/you"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                  className="w-full pl-10 pr-4 py-2.5 bg-deep-50 border border-deep-200 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-transparent outline-none"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">GitHub URL</label>
+              <label className="block text-sm font-medium text-deep-700 mb-1">GitHub URL</label>
               <div className="relative">
-                <Github className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                <Github className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-deep-400" />
                 <input
                   type="url"
                   value={form.githubUrl}
                   onChange={set('githubUrl')}
                   placeholder="https://github.com/you"
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                  className="w-full pl-10 pr-4 py-2.5 bg-deep-50 border border-deep-200 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:border-transparent outline-none"
                 />
               </div>
             </div>
@@ -320,8 +320,8 @@ export default function Profile() {
 
           {/* Resume upload */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">Resume (PDF)</label>
-            <div className="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-indigo-400 transition-colors relative">
+            <label className="block text-sm font-medium text-deep-700 mb-2">Resume (PDF)</label>
+            <div className="border-2 border-dashed border-deep-200 rounded-xl p-6 text-center hover:border-ocean-400 transition-colors relative">
               <input
                 type="file"
                 accept="application/pdf"
@@ -329,23 +329,23 @@ export default function Profile() {
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
               {resumeFile ? (
-                <div className="flex items-center justify-center gap-3 text-slate-700">
-                  <FileText className="w-8 h-8 text-indigo-600" />
+                <div className="flex items-center justify-center gap-3 text-deep-700">
+                  <FileText className="w-8 h-8 text-ocean-600" />
                   <span className="font-medium">{resumeFile.name}</span>
-                  <span className="text-sm text-slate-500">
+                  <span className="text-sm text-deep-500">
                     ({Math.round(resumeFile.size / 1024)} KB) — saved on submit
                   </span>
                 </div>
               ) : form.resumeUrl ? (
-                <div className="flex flex-col items-center gap-2 text-slate-600">
+                <div className="flex flex-col items-center gap-2 text-deep-600">
                   <CheckCircle className="w-8 h-8 text-green-500" />
                   <span className="text-sm">
                     Current resume: <strong>{form.resumeUrl.split('/').pop()}</strong>
                   </span>
-                  <span className="text-sm text-slate-500">Click to replace it</span>
+                  <span className="text-sm text-deep-500">Click to replace it</span>
                 </div>
               ) : (
-                <div className="flex flex-col items-center gap-2 text-slate-500">
+                <div className="flex flex-col items-center gap-2 text-deep-500">
                   <Upload className="w-10 h-10" />
                   <span>Click to upload your resume</span>
                   <span className="text-sm">PDF only, max 20MB</span>
@@ -357,7 +357,7 @@ export default function Profile() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full bg-indigo-600 text-white py-3 rounded-xl font-semibold hover:bg-indigo-700 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
+            className="w-full bg-ocean-600 text-white py-3 rounded-xl font-semibold hover:bg-ocean-700 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
           >
             {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save size={18} />}
             {saving ? 'Saving...' : 'Save Profile'}

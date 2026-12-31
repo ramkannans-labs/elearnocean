@@ -19,7 +19,7 @@ export default class ErrorBoundary extends React.Component {
       return (
         <div className="bg-red-50 border border-red-200 p-6 rounded-lg shadow-md m-8">
           <h2 className="text-xl font-semibold text-red-700 mb-4">Something went wrong</h2>
-          <p className="text-slate-600 text-sm mb-2">
+          <p className="text-deep-600 text-sm mb-2">
             {this.state.error?.message || 'An unknown error occurred'}
           </p>
           <button

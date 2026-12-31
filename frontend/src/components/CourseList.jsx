@@ -14,7 +14,7 @@ export default function CourseList() {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center py-20">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-ocean-600"></div>
       </div>
     );
   }
@@ -29,18 +29,18 @@ export default function CourseList() {
 
   if (!courses || courses.length === 0) {
     return (
-      <div className="text-center py-20 text-slate-500">
+      <div className="text-center py-20 text-deep-500">
         No courses available yet. Check back soon!
       </div>
     );
   }
 
   return (
-    <section className="py-20 bg-slate-50">
+    <section className="py-20 bg-deep-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-slate-900 mb-4">Explore Our Courses</h2>
-          <p className="text-slate-600 max-w-2xl mx-auto">
+          <h2 className="text-3xl font-bold text-deep-900 mb-4">Explore Our Courses</h2>
+          <p className="text-deep-600 max-w-2xl mx-auto">
             Discover AI-powered learning paths tailored to your goals.
           </p>
         </div>
@@ -48,27 +48,27 @@ export default function CourseList() {
           {courses.map((course) => (
             <div
               key={course.id}
-              className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition-all overflow-hidden group"
+              className="bg-white rounded-2xl border border-deep-100 shadow-sm hover:shadow-lg transition-all overflow-hidden group"
             >
-              <div className="h-40 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+              <div className="h-40 bg-gradient-to-br from-ocean-500 to-purple-600 flex items-center justify-center">
                 <BookOpen size={48} className="text-white/80" />
               </div>
               <div className="p-6">
                 <div className="flex items-center gap-2 mb-3">
-                  <span className="text-xs font-semibold bg-indigo-50 text-indigo-600 px-2.5 py-1 rounded-full">
+                  <span className="text-xs font-semibold bg-ocean-50 text-ocean-600 px-2.5 py-1 rounded-full">
                     {course.difficultyLevel || 'BEGINNER'}
                   </span>
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-deep-400">
                     {course.department?.name || 'General'}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                <h3 className="text-lg font-bold text-deep-900 mb-2 group-hover:text-ocean-600 transition-colors">
                   {course.title}
                 </h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-2">
+                <p className="text-deep-600 text-sm leading-relaxed mb-4 line-clamp-2">
                   {course.description}
                 </p>
-                <div className="flex items-center justify-between text-sm text-slate-500">
+                <div className="flex items-center justify-between text-sm text-deep-500">
                   <div className="flex items-center gap-1">
                     <Users size={14} />
                     <span>0 students</span>
