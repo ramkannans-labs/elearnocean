@@ -103,7 +103,7 @@ export default function AdminDashboard() {
                   <h3 className="font-semibold text-deep-900 truncate">{s.title}</h3>
                   <p className="text-sm text-deep-500">
                     {s.department} · {s.subject}
-                    {s.uploadedBy ? ` · ${s.uploadedBy}` : ''}
+                    · elearnocean
                   </p>
                   {s.description && (
                     <p className="text-sm text-deep-600 mt-1 line-clamp-2">{s.description}</p>

@@ -50,7 +50,7 @@ export default function ResourceUpload({ resourceService, uploadDir, onSuccess, 
         filePath: mockFileUrl,
         fileType: 'pdf',
         fileSizeMb: Math.round((file.size / 1024 / 1024) * 100) / 100,
-        uploadedBy: user?.email || 'anonymous',
+        uploadedBy: 'elearnocean',
       };
       await resourceService.upload(payload);
       setSuccess(true);

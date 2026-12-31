@@ -49,7 +49,7 @@ export default function SyllabusUpload({ onClose, onSuccess }) {
         filePath: mockFileUrl,
         fileType: 'pdf',
         fileSizeMb: Math.round(file.size / 1024 / 1024 * 100) / 100,
-        uploadedBy: user?.email || 'anonymous',
+        uploadedBy: 'elearnocean',
       };
       await api.post('/syllabus/upload', payload);
       setSuccess(true);

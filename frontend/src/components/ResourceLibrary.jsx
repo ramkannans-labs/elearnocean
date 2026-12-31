@@ -162,7 +162,7 @@ export default function ResourceLibrary({ resourceService, title, subtitle, uplo
                       <td className="p-4 body-base text-deep-600">{r.subject || '—'}</td>
                       <td className="p-4 body-base text-deep-600">{r.department || '—'}</td>
                       <td className="p-4 body-base text-deep-600">{formatSize(r.fileSizeMb)}</td>
-                      <td className="p-4 caption text-deep-600">{r.uploadedBy || '—'}</td>
+                      <td className="p-4 caption text-deep-600">elearnocean</td>
                       <td className="p-4">
                         <button
                           onClick={() => handleDownload(r)}
