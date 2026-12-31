@@ -8,6 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+
 @Service
 public class UserProfileService {
 
@@ -41,7 +45,7 @@ public class UserProfileService {
      * owning user; always returns the saved profile.
      */
     @Transactional
-    public UserProfile upsertProfile(ProfileRequest request) {
+    public UserProfile upsertProfile(com.elearnocean.controller.UserProfileController.ProfileRequest request) {
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new RuntimeException("User not found. Register first."));
 
