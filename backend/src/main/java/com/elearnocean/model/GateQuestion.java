@@ -78,7 +78,11 @@ public class GateQuestion {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    // Explicit setter for boolean field to avoid Lombok is/set naming ambiguity
+    // Explicit getter/setter for boolean field to avoid Lombok is/set naming ambiguity
+    public boolean getIsApproved() {
+        return isApproved;
+    }
+
     public void setIsApproved(boolean isApproved) {
         this.isApproved = isApproved;
     }
