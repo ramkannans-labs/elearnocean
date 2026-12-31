@@ -27,6 +27,9 @@ import SyllabusUpload from './components/SyllabusUpload';
 import AdminDashboard from './components/AdminDashboard';
 import Profile from './components/Profile';
 import GateQuiz from './components/GateQuiz';
+import ResourceLibrary from './components/ResourceLibrary';
+import ResourceUpload from './components/ResourceUpload';
+import { ebookService, placementService, schoolService } from './services/api';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import './index.css';
 
@@ -107,6 +110,7 @@ function AppInner() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [currentSection, setCurrentSection] = useState('hero');
+  const [uploadType, setUploadType] = useState(null);
   const location = useLocation();
 
   // Close menus on route change
@@ -208,7 +212,7 @@ function AppInner() {
                       Log in
                     </button>
                     <button
-                      onClick={() => setAuthMode('register'), setIsAuthOpen(true)}
+                      onClick={() => { setAuthMode('register'); setIsAuthOpen(true); }}
                       className="bg-indigo-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors shadow-sm shadow-indigo-200"
                     >
                       Sign up
@@ -314,7 +318,7 @@ function AppInner() {
                   </p>
                   <div className="flex flex-col sm:flex-row justify-center gap-4">
                     <button
-                      onClick={() => setAuthMode('register'), setIsAuthOpen(true)}
+                      onClick={() => { setAuthMode('register'); setIsAuthOpen(true); }}
                       className="bg-indigo-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-100 flex items-center justify-center gap-2"
                     >
                       <Zap size={20} />
@@ -434,27 +438,36 @@ function AppInner() {
                 )}
                 {currentSection === 'gate' && <GateQuiz />}
                 {currentSection === 'placement' && (
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <p className="text-2xl text-slate-600 text-center">
-                      Placement Hub — Interview prep and company questions
-                    </p>
+                  <div>
+                    <div className="flex justify-end mb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                      <button onClick={() => setUploadType('placement')} className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex items-center gap-2">
+                        <BookText size={18} /> Upload Resource
+                      </button>
+                    </div>
+                    <ResourceLibrary resourceService={placementService} title="Placement Hub" subtitle="Career & Interview Prep" uploadPath="/uploads/placements" />
                   </div>
                 )}
                 {currentSection === 'school' && (
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <p className="text-2xl text-slate-600 text-center">
-                      School Section — Foundation and K-12 resources
-                    </p>
+                  <div>
+                    <div className="flex justify-end mb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                      <button onClick={() => setUploadType('school')} className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 flex items-center gap-2">
+                        <BookText size={18} /> Upload Resource
+                      </button>
+                    </div>
+                    <ResourceLibrary resourceService={schoolService} title="School Section" subtitle="Foundation & K-12 Resources" uploadPath="/uploads/schools" />
                   </div>
                 )}
                 {currentSection === 'syllabus' && (
                   <SyllabusBrowser />
                 )}
                 {currentSection === 'ebooks' && (
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <p className="text-2xl text-slate-600 text-center">
-                      eBooks & Library — Digital learning resources section
-                    </p>
+                  <div>
+                    <div className="flex justify-end mb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                      <button onClick={() => setUploadType('ebook')} className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 flex items-center gap-2">
+                        <BookText size={18} /> Upload Resource
+                      </button>
+                    </div>
+                    <ResourceLibrary resourceService={ebookService} title="eBooks & Library" subtitle="Digital Learning Resources" uploadPath="/uploads/ebooks" />
                   </div>
                 )}
               </section>
@@ -464,6 +477,7 @@ function AppInner() {
           <Route path="/syllabus/upload" element={<SyllabusUpload />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/gate" element={<GateQuiz />} />
+          <Route path="/courses" element={<CourseList />} />
           <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
       </main>
@@ -496,6 +510,17 @@ function AppInner() {
         onClose={() => setIsAuthOpen(false)}
         initialMode={authMode}
       />
+      {/* Upload Modal */}
+      {uploadType && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+          <ResourceUpload
+            resourceService={uploadType === 'ebook' ? ebookService : uploadType === 'placement' ? placementService : schoolService}
+            uploadDir={uploadType === 'ebook' ? 'ebooks' : uploadType === 'placement' ? 'placements' : 'schools'}
+            onClose={() => setUploadType(null)}
+            onSuccess={() => setUploadType(null)}
+          />
+        </div>
+      )}
     </div>
   );
 }

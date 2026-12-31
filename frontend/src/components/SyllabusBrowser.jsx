@@ -110,6 +110,14 @@ export default function SyllabusBrowser() {
                     <td className="py-4 text-slate-600">{s.fileSizeMb ?? '—'}</td>
                     <td className="py-4">
                       <button
+                        onClick={() => {
+                          if (!s.filePath) {
+                            alert('No PDF file is associated with this syllabus.');
+                            return;
+                          }
+                          const url = s.filePath.startsWith('http') ? s.filePath : `${api.defaults.baseURL.replace('/api', '')}${s.filePath}`;
+                          window.open(url, '_blank');
+                        }}
                         className="text-indigo-600 text-sm font-medium hover:underline flex items-center gap-1"
                       >
                         <Download size={14} /> Download PDF
