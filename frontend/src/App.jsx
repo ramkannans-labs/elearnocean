@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   BookOpen,
   BrainCircuit,
@@ -124,6 +124,15 @@ function AppInner() {
   const [currentSection, setCurrentSection] = useState('hero');
   const [uploadType, setUploadType] = useState(null);
   const location = useLocation();
+  const contentRef = useRef(null);
+
+  // Navigate to a pillar section and scroll it into view
+  const navigateTo = (section) => {
+    setCurrentSection(section);
+    setTimeout(() => {
+      contentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 0);
+  };
 
   // Close menus on route change
   useEffect(() => {
@@ -162,14 +171,13 @@ function AppInner() {
               </div>
               <div className="hidden lg:flex items-center gap-6">
                 {pillars.map((pillar) => (
-                  <a
+                  <button
                     key={pillar.id}
-                    href={`#${pillar.id}`}
-                    onClick={() => setCurrentSection(pillar.id)}
+                    onClick={() => navigateTo(pillar.id)}
                     className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors"
                   >
                     {pillar.title}
-                  </a>
+                  </button>
                 ))}
               </div>
               <div className="flex items-center gap-4">
@@ -260,14 +268,13 @@ function AppInner() {
             </button>
             <div className="flex flex-col gap-4 pt-4">
               {pillars.map((pillar) => (
-                <a
+                <button
                   key={pillar.id}
-                  href={`#${pillar.id}`}
-                  className="text-sm font-medium text-slate-600 hover:text-indigo-600"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => { setMobileMenuOpen(false); navigateTo(pillar.id); }}
+                  className="text-sm font-medium text-slate-600 hover:text-indigo-600 text-left"
                 >
                   {pillar.title}
-                </a>
+                </button>
               ))}
               {user ? (
                 <div className="pt-4 border-t border-slate-100 flex flex-col gap-2">
@@ -368,7 +375,7 @@ function AppInner() {
                         <p className="text-sm font-medium mb-3">{pillar.subtitle}</p>
                         <p className="text-slate-600 text-sm leading-relaxed mb-5 line-clamp-2">{pillar.description}</p>
                         <button
-                          onClick={() => setCurrentSection(pillar.id)}
+                          onClick={() => navigateTo(pillar.id)}
                           className={`text-sm font-semibold flex items-center gap-1 ${pillar.textColor} ${pillar.hoverBg} px-3 py-2 rounded-lg transition-colors`}
                         >
                           Explore <span className="text-lg">→</span>
@@ -434,7 +441,7 @@ function AppInner() {
               </section>
 
               {/* Section content based on current pillar click */}
-              <section className="py-20">
+              <section id="pillar-content" ref={contentRef} className="py-20 scroll-mt-16">
                 {currentSection === 'hero' && (
                   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <p className="text-2xl text-slate-600 text-center">
