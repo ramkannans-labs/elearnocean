@@ -57,7 +57,7 @@ public class PlacementController {
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_PDF)
                 .header(HttpHeaders.CONTENT_DISPOSITION,
-                        "inline; filename=\""+cls+".pdf\"")
+                        "inline; filename=\""+entity.getTitle()+".pdf\"")
                 .body(resource);
     }
 }
