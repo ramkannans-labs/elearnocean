@@ -21,8 +21,7 @@ import {
 import LiveFeed from './components/LiveFeed';
 import AuthModal from './components/AuthModal';
 import CourseList from './components/CourseList';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import SyllabusBrowser from './components/SyllabusBrowser';
 import SyllabusUpload from './components/SyllabusUpload';
 import AdminDashboard from './components/AdminDashboard';
@@ -506,23 +505,10 @@ function AppInner() {
 }
 
 function App() {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        staleTime: 1000 * 60 * 5, // 5 minutes
-        retry: 1,
-      },
-    },
-  });
-
   return (
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AuthProvider>
-          <AppInner />
-        </AuthProvider>
-      </BrowserRouter>
-    </QueryClientProvider>
+    <AuthProvider>
+      <AppInner />
+    </AuthProvider>
   );
 }
 
