@@ -26,6 +26,7 @@ import SyllabusBrowser from './components/SyllabusBrowser';
 import SyllabusUpload from './components/SyllabusUpload';
 import AdminDashboard from './components/AdminDashboard';
 import Profile from './components/Profile';
+import GateQuiz from './components/GateQuiz';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import './index.css';
 
@@ -431,13 +432,7 @@ function AppInner() {
                     </p>
                   </div>
                 )}
-                {currentSection === 'gate' && (
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <p className="text-2xl text-slate-600 text-center">
-                      GATE Preparation — Exam resources and mock tests
-                    </p>
-                  </div>
-                )}
+                {currentSection === 'gate' && <GateQuiz />}
                 {currentSection === 'placement' && (
                   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <p className="text-2xl text-slate-600 text-center">
@@ -468,6 +463,7 @@ function AppInner() {
           <Route path="/syllabus" element={<SyllabusBrowser />} />
           <Route path="/syllabus/upload" element={<SyllabusUpload />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/gate" element={<GateQuiz />} />
           <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
       </main>
