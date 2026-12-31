@@ -29,6 +29,7 @@ import Profile from './components/Profile';
 import GateQuiz from './components/GateQuiz';
 import ResourceLibrary from './components/ResourceLibrary';
 import ResourceUpload from './components/ResourceUpload';
+import CommunityHub from './components/CommunityHub';
 import { ebookService, placementService, schoolService } from './services/api';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import './index.css';
@@ -99,6 +100,17 @@ const pillars = [
     textColor: 'text-red-600',
     hoverBg: 'hover:bg-red-100',
     description: 'PDFs, Handwritten Notes, Cheat Sheets, Reference Books'
+  },
+  {
+    id: 'community',
+    title: 'Community Hub',
+    subtitle: 'Request Files & Leaderboard',
+    icon: Users,
+    color: 'bg-indigo-500',
+    bg: 'bg-indigo-50',
+    textColor: 'text-indigo-600',
+    hoverBg: 'hover:bg-indigo-100',
+    description: 'Request latest files, vote on requests, contributor leaderboard'
   }
 ];
 
@@ -153,6 +165,7 @@ function AppInner() {
                   <a
                     key={pillar.id}
                     href={`#${pillar.id}`}
+                    onClick={() => setCurrentSection(pillar.id)}
                     className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors"
                   >
                     {pillar.title}
@@ -470,6 +483,7 @@ function AppInner() {
                     <ResourceLibrary resourceService={ebookService} title="eBooks & Library" subtitle="Digital Learning Resources" uploadPath="/uploads/ebooks" />
                   </div>
                 )}
+                {currentSection === 'community' && <CommunityHub />}
               </section>
             </>
           } />
