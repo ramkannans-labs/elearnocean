@@ -22,6 +22,10 @@ public class SchoolService {
         return schoolRepository.findByIsApprovedFalse();
     }
 
+    public School getById(java.util.UUID id) {
+        return schoolRepository.findById(id).orElseThrow(() -> new RuntimeException("School not found"));
+    }
+
     public School submitSchool(School school) {
         if (school.getFilePath() == null || !school.getFilePath().toLowerCase().endsWith(".pdf")) {
             throw new RuntimeException("Only PDF files are allowed for school resources.");

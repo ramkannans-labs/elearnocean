@@ -22,6 +22,10 @@ public class EbookService {
         return ebookRepository.findByIsApprovedFalse();
     }
 
+    public Ebook getById(java.util.UUID id) {
+        return ebookRepository.findById(id).orElseThrow(() -> new RuntimeException("Ebook not found"));
+    }
+
     public Ebook submitEbook(Ebook ebook) {
         if (ebook.getFilePath() == null || !ebook.getFilePath().toLowerCase().endsWith(".pdf")) {
             throw new RuntimeException("Only PDF files are allowed for ebooks.");

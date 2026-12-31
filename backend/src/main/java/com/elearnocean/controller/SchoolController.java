@@ -2,7 +2,11 @@ package com.elearnocean.controller;
 
 import com.elearnocean.model.School;
 import com.elearnocean.service.SchoolService;
+import com.elearnocean.service.FileDownloadService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +20,9 @@ public class SchoolController {
 
     @Autowired
     private SchoolService schoolService;
+
+    @Autowired
+    private FileDownloadService fileDownloadService;
 
     @GetMapping
     public ResponseEntity<List<School>> getApprovedSchools() {
@@ -41,5 +48,16 @@ public class SchoolController {
     public ResponseEntity<Void> deleteSchool(@PathVariable UUID id) {
         schoolService.deleteSchool(id);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/{id}/download")
+    public ResponseEntity<Resource> downloadSchool(@PathVariable UUID id) {
+        School entity = schoolService.getById(id);
+        Resource resource = fileDownloadService.loadResource(entity.getFilePath());
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        "inline; filename=\""+cls+".pdf\"")
+                .body(resource);
     }
 }

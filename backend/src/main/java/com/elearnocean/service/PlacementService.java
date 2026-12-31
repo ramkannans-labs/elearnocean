@@ -22,6 +22,10 @@ public class PlacementService {
         return placementRepository.findByIsApprovedFalse();
     }
 
+    public Placement getById(java.util.UUID id) {
+        return placementRepository.findById(id).orElseThrow(() -> new RuntimeException("Placement not found"));
+    }
+
     public Placement submitPlacement(Placement placement) {
         if (placement.getFilePath() == null || !placement.getFilePath().toLowerCase().endsWith(".pdf")) {
             throw new RuntimeException("Only PDF files are allowed for placement resources.");

@@ -2,7 +2,11 @@ package com.elearnocean.controller;
 
 import com.elearnocean.model.Placement;
 import com.elearnocean.service.PlacementService;
+import com.elearnocean.service.FileDownloadService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +20,9 @@ public class PlacementController {
 
     @Autowired
     private PlacementService placementService;
+
+    @Autowired
+    private FileDownloadService fileDownloadService;
 
     @GetMapping
     public ResponseEntity<List<Placement>> getApprovedPlacements() {
@@ -41,5 +48,16 @@ public class PlacementController {
     public ResponseEntity<Void> deletePlacement(@PathVariable UUID id) {
         placementService.deletePlacement(id);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/{id}/download")
+    public ResponseEntity<Resource> downloadPlacement(@PathVariable UUID id) {
+        Placement entity = placementService.getById(id);
+        Resource resource = fileDownloadService.loadResource(entity.getFilePath());
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        "inline; filename=\""+cls+".pdf\"")
+                .body(resource);
     }
 }

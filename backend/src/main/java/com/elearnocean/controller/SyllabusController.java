@@ -2,7 +2,11 @@ package com.elearnocean.controller;
 
 import com.elearnocean.model.Syllabus;
 import com.elearnocean.service.SyllabusService;
+import com.elearnocean.service.FileDownloadService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +20,9 @@ public class SyllabusController {
 
     @Autowired
     private SyllabusService syllabusService;
+
+    @Autowired
+    private FileDownloadService fileDownloadService;
 
     @GetMapping
     public ResponseEntity<List<Syllabus>> getApprovedSyllabus() {
@@ -41,5 +48,24 @@ public class SyllabusController {
     public ResponseEntity<Void> deleteSyllabus(@PathVariable UUID id) {
         syllabusService.deleteSyllabus(id);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/{id}/download")
+    public ResponseEntity<Resource> downloadSyllabus(@PathVariable UUID id) {
+        Syllabus syllabus = syllabusService.getApprovedSyllabus().stream()
+                .filter(s -> s.getId().equals(id)).findFirst().orElse(null);
+        if (syllabus == null) {
+            syllabus = syllabusService.getPendingModeration().stream()
+                    .filter(s -> s.getId().equals(id)).findFirst().orElse(null);
+        }
+        if (syllabus == null) {
+            return ResponseEntity.notFound().build();
+        }
+        Resource resource = fileDownloadService.loadResource(syllabus.getFilePath());
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        "inline; filename=\"" + syllabus.getTitle() + ".pdf\"")
+                .body(resource);
     }
 }

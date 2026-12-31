@@ -115,7 +115,7 @@ export default function SyllabusBrowser() {
                             alert('No PDF file is associated with this syllabus.');
                             return;
                           }
-                          const url = s.filePath.startsWith('http') ? s.filePath : `${api.defaults.baseURL.replace('/api', '')}${s.filePath}`;
+                          const url = `${api.defaults.baseURL}/syllabus/${s.id}/download`;
                           window.open(url, '_blank');
                         }}
                         className="text-indigo-600 text-sm font-medium hover:underline flex items-center gap-1"

@@ -468,7 +468,7 @@ function AppInner() {
                         <BookText size={18} /> Upload Resource
                       </button>
                     </div>
-                    <ResourceLibrary resourceService={placementService} title="Placement Hub" subtitle="Career & Interview Prep" uploadPath="/uploads/placements" />
+                    <ResourceLibrary resourceService={placementService} title="Placement Hub" subtitle="Career & Interview Prep" uploadPath="/uploads/placements" downloadBase="placements" />
                   </div>
                 )}
                 {currentSection === 'school' && (
@@ -478,7 +478,7 @@ function AppInner() {
                         <BookText size={18} /> Upload Resource
                       </button>
                     </div>
-                    <ResourceLibrary resourceService={schoolService} title="School Section" subtitle="Foundation & K-12 Resources" uploadPath="/uploads/schools" />
+                    <ResourceLibrary resourceService={schoolService} title="School Section" subtitle="Foundation & K-12 Resources" uploadPath="/uploads/schools" downloadBase="schools" />
                   </div>
                 )}
                 {currentSection === 'syllabus' && (
@@ -491,7 +491,7 @@ function AppInner() {
                         <BookText size={18} /> Upload Resource
                       </button>
                     </div>
-                    <ResourceLibrary resourceService={ebookService} title="eBooks & Library" subtitle="Digital Learning Resources" uploadPath="/uploads/ebooks" />
+                    <ResourceLibrary resourceService={ebookService} title="eBooks & Library" subtitle="Digital Learning Resources" uploadPath="/uploads/ebooks" downloadBase="ebooks" />
                   </div>
                 )}
                 {currentSection === 'community' && <CommunityHub />}

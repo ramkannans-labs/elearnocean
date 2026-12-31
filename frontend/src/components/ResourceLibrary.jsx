@@ -11,7 +11,7 @@ const formatSize = (mb) => {
   return n >= 1024 ? `${(n / 1024).toFixed(1)} GB` : `${n.toFixed(1)} MB`;
 };
 
-export default function ResourceLibrary({ resourceService, title, subtitle, uploadPath }) {
+export default function ResourceLibrary({ resourceService, title, subtitle, uploadPath, downloadBase = 'ebooks' }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -47,10 +47,8 @@ export default function ResourceLibrary({ resourceService, title, subtitle, uplo
   const departments = [...new Set(items.map((r) => r.department).filter(Boolean))];
 
   const handleDownload = (item) => {
-    if (!item.filePath) return;
-    const url = item.filePath.startsWith('http')
-      ? item.filePath
-      : `${api.defaults.baseURL.replace('/api', '')}${item.filePath}`;
+    if (!item.id) return;
+    const url = `${api.defaults.baseURL}/${downloadBase}/${item.id}/download`;
     window.open(url, '_blank');
   };
 
