@@ -1,15 +1,16 @@
 # STAGE 1: Build
 FROM node:20-alpine AS build
 WORKDIR /app
+# Remove any stale (e.g. Windows) node_modules that may have slipped through
+RUN rm -rf node_modules
 COPY package*.json ./
 RUN npm install
 COPY . .
-RUN npm run build
+# Ensure Linux binaries are used
+RUN rm -rf node_modules && npm install && npm run build
 
 # STAGE 2: Serve
 FROM nginx:alpine
 COPY --from=build /app/dist /usr/share/nginx/html
-# Custom nginx config to handle SPA routing if needed
-# COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

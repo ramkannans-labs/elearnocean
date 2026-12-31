@@ -5,7 +5,7 @@ export default function LiveFeed() {
   const { data: feeds, isLoading, error } = useQuery({
     queryKey: ['liveFeed'],
     queryFn: async () => {
-      const res = await api.get('/api/feed');
+      const res = await api.get('/feed');
       return res.data;
     },
   });
