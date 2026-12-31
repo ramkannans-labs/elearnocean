@@ -36,8 +36,19 @@ import './index.css';
 
 const pillars = [
   {
+    id: 'ai-deeplearning',
+    title: 'AI Deep Learning',
+    subtitle: 'AI & Machine Learning',
+    icon: BrainCircuit,
+    color: 'bg-violet-500',
+    bg: 'bg-violet-50',
+    textColor: 'text-violet-600',
+    hoverBg: 'hover:bg-violet-100',
+    description: 'Deep learning, neural networks, NLP, computer vision and AI fundamentals'
+  },
+  {
     id: 'departments',
-    title: 'Departments',
+    title: 'College Section',
     subtitle: 'Core Academic Subjects',
     icon: GraduationCap,
     color: 'bg-blue-500',
@@ -78,17 +89,6 @@ const pillars = [
     textColor: 'text-purple-600',
     hoverBg: 'hover:bg-purple-100',
     description: 'Mathematics, Science, Computer Fundamentals'
-  },
-  {
-    id: 'syllabus',
-    title: 'Syllabus & Curriculum',
-    subtitle: 'Academic Roadmaps',
-    icon: Layout,
-    color: 'bg-indigo-500',
-    bg: 'bg-indigo-50',
-    textColor: 'text-indigo-600',
-    hoverBg: 'hover:bg-indigo-100',
-    description: 'Semester-wise guides, University guidelines, Exam schedules'
   },
   {
     id: 'ebooks',
@@ -142,9 +142,10 @@ function AppInner() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Live Feed Ticker - Always at Top */}
+      {/* Live Feed Ticker - Right sidebar (running) */}
       <LiveFeed />
 
+      <div className="lg:pr-64">
       {/* Header */}
       <header className="bg-white border-b sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -161,12 +162,12 @@ function AppInner() {
 
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-8">
-              <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <div className="relative flex-1 max-w-2xl">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-400" />
                 <input
                   type="text"
                   placeholder="Search courses, eBooks, GATE questions..."
-                  className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none text-sm"
+                  className="w-full pl-14 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none text-base"
                 />
               </div>
               <div className="hidden lg:flex items-center gap-6">
@@ -452,8 +453,11 @@ function AppInner() {
                 {currentSection === 'departments' && (
                   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <p className="text-2xl text-slate-600 text-center">
-                      Departments Overview — Academic departments listing
+                      College Section — Academic departments listing
                     </p>
+                    <div className="mt-12">
+                      <SyllabusBrowser />
+                    </div>
                   </div>
                 )}
                 {currentSection === 'gate' && <GateQuiz />}
@@ -503,6 +507,8 @@ function AppInner() {
         </Routes>
       </main>
 
+      </div>
+
       {/* Footer */}
       <footer className="bg-white border-t py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -517,6 +523,7 @@ function AppInner() {
               &copy; {new Date().getFullYear()} eLearnOcean. All rights reserved.
             </p>
             <div className="flex gap-6">
+              <Link to="/syllabus" className="text-slate-400 hover:text-indigo-600 transition-colors text-sm">Syllabus &amp; Curriculum</Link>
               <a href="#" className="text-slate-400 hover:text-indigo-600 transition-colors text-sm">Privacy</a>
               <a href="#" className="text-slate-400 hover:text-indigo-600 transition-colors text-sm">Terms</a>
               <a href="#" className="text-slate-400 hover:text-indigo-600 transition-colors text-sm">Contact</a>
